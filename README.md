@@ -9,6 +9,7 @@ convite-cha-revelacao/
 ├── index.html
 ├── informacoes.html
 ├── assets/
+│   ├── convite-cha-revelacao.png
 │   ├── imagem-convite.png
 │   └── outras-imagens/
 └── README.md
@@ -16,7 +17,7 @@ convite-cha-revelacao/
 
 ## Arquivo principal
 
-O `index.html` mostra o convite sem ícones nem QR codes. O link separado abre `informacoes.html`, uma página sem a imagem do convite com ícones clicáveis para confirmação de presença, sugestões de presentes e localização.
+O `index.html` mostra somente a imagem do convite. A página separada `informacoes.html` não contém a imagem e reúne ícones clicáveis para confirmação de presença, sugestões de presentes e localização.
 
 ## Como visualizar
 
@@ -36,10 +37,7 @@ Não é necessário instalar dependências ou executar um servidor para visualiz
 
 ## Recursos
 
-- Frase de abertura centralizada em três linhas.
-- Título "Chá Revelação" com estilo cursivo e dourado champagne.
-- Separador ornamental dourado com coração.
-- Paleta de cores sugerida para o dress code.
+- Convite em imagem PNG, sem QR codes ou ícones clicáveis.
 - Página separada com ícones clicáveis para confirmação, sugestões de presentes e localização.
 - Confirmação e contato sobre presentes pelo WhatsApp.
 - Link para o endereço no Google Maps.
@@ -50,7 +48,7 @@ Para publicar o convite em um site estático:
 
 1. Mantenha `index.html`, `informacoes.html` e a pasta `assets` juntos na raiz do projeto.
 2. Hospede essa pasta em um serviço de hospedagem estática, como GitHub Pages, Netlify ou Vercel.
-3. Envie a imagem do convite e compartilhe também o endereço público da página `informacoes.html`.
+3. Envie a imagem do convite e compartilhe separadamente o endereço público `/informacoes.html`.
 
 Mantenha a pasta `assets` no mesmo nível do `index.html` para que a imagem do convite continue disponível.
 

@@ -3,255 +3,33 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#f6efe3">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-        <title>Chá Revelação | Uma pequena pérola está a caminho</title>
+        <meta name="theme-color" content="#eee5d8">
+        <title>Convite | Chá Revelação</title>
         <style>
-            :root {
-                --gold: #b88a43;
-                --gold-dark: #8e642b;
-                --ink: #65533f;
-                --cream: #fffaf1;
-                --muted: #8c7965;
-            }
             * {
                 box-sizing: border-box;
             }
-            html {
+            body {
+                display: flex;
+                min-height: 100vh;
+                justify-content: center;
+                margin: 0;
                 background: #eee5d8;
             }
-            body {
-                margin: 0;
-                min-height: 100vh;
-                display: flex;
-                justify-content: center;
-                padding: 22px 12px;
-                color: var(--ink);
-                font-family: Georgia, "Times New Roman", serif;
-                background: radial-gradient(circle at top, #fffdf8 0, #eee5d8 75%);
+            main {
+                width: min(100%, 611px);
+                margin: auto;
             }
-            .invite {
-                position: relative;
-                isolation: isolate;
-                overflow: hidden;
-                width: min(100%, 640px);
-                aspect-ratio: 2/3;
-                min-height: 780px;
-                border-radius: 22px;
-                box-shadow: 0 22px 70px #725d4433;
-                background: #fbf5e9
-                    url("assets/imagem-convite.png")
-                    center/100% 100% no-repeat;
-            }
-            .content {
-                position: absolute;
-                inset: 14.5% 10% 18.5%;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                justify-content: flex-start;
-            }
-            .opening {
-                max-width: 100%;
-                margin: 0;
-                font-size: clamp(11px, 2.7vw, 18px);
-                line-height: 1.4;
-                font-family: "Cormorant Garamond", Georgia, serif;
-                font-style: italic;
-                color: #76644f;
-                text-shadow: 0 1px 0 #fff9;
-            }
-            .opening span {
+            img {
                 display: block;
-            }
-            h1 {
-                margin: 12px 0 3px;
-                font-family:
-                    "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive;
-                font-size: clamp(38px, 8.2vw, 60px);
-                line-height: 1.02;
-                font-weight: 500;
-                font-style: italic;
-                letter-spacing: -1.4px;
-                background: linear-gradient(
-                    120deg,
-                    #b39765 4%,
-                    #eadbb5 28%,
-                    #c2a46c 52%,
-                    #f1e4c5 72%,
-                    #a98a56 96%
-                );
-                -webkit-background-clip: text;
-                background-clip: text;
-                color: transparent;
-                filter: drop-shadow(0 1px 0 #fff8);
-            }
-            .ornament {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                width: 72%;
-                margin: 5px 0 8px;
-                color: #c4a86f;
-            }
-            .ornament:before,
-            .ornament:after {
-                content: "";
-                height: 1px;
-                flex: 1;
-                background: linear-gradient(90deg, transparent, #c4a86f);
-            }
-            .ornament:after {
-                transform: scaleX(-1);
-            }
-            .ornament span {
-                font-size: 18px;
-                line-height: 1;
-            }
-            .teaser {
-                margin: 0 0 12px;
-                max-width: 95%;
-                font-size: clamp(13px, 2.5vw, 17px);
-                line-height: 1.3;
-                color: #75624d;
-            }
-            .date-label {
-                font-size: clamp(12px, 2.5vw, 16px);
-                letter-spacing: 2px;
-                color: #98703b;
-                font-weight: bold;
-            }
-            .date {
-                font-size: clamp(20px, 4.3vw, 29px);
-                line-height: 1.15;
-                letter-spacing: 1px;
-                color: #6e5841;
-                margin-top: 2px;
-            }
-            .time {
-                font-size: clamp(13px, 2.6vw, 17px);
-                margin-top: 4px;
-                color: #88735b;
-            }
-            .dress {
                 width: 100%;
-                margin-top: 2px;
-            }
-            .dress h2 {
-                font-size: clamp(13px, 2.5vw, 17px);
-                letter-spacing: 3px;
-                font-weight: normal;
-                color: #98703b;
-                margin: 0 0 3px;
-            }
-            .dress p {
-                font-size: clamp(10px, 2vw, 13px);
-                margin: 0 0 8px;
-                color: #806e58;
-            }
-            .swatches {
-                display: flex;
-                justify-content: center;
-                gap: clamp(5px, 1.5vw, 11px);
-                flex-wrap: wrap;
-            }
-            .swatch {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 4px;
-                min-width: 42px;
-                font:
-                    clamp(9px, 1.7vw, 11px) Arial,
-                    sans-serif;
-                color: #76634d;
-            }
-            .dot {
-                width: clamp(23px, 4.8vw, 31px);
-                height: clamp(23px, 4.8vw, 31px);
-                border-radius: 50%;
-                border: 1px solid #9c866b66;
-                box-shadow:
-                    inset 0 1px 3px #fff9,
-                    0 2px 4px #6f55351c;
-            }
-            .footer {
-                font:
-                    italic 11px Georgia,
-                    serif;
-                color: #9b815e;
-                margin-top: 7px;
-            }
-            .more-info {
-                width: min(100%, 640px);
-                margin: 16px auto 0;
-                text-align: center;
-            }
-            .more-info a {
-                display: inline-block;
-                padding: 12px 22px;
-                border: 1px solid #bd985e;
-                border-radius: 30px;
-                background: #fffaf1;
-                color: #765a35;
-                font: 15px Arial, sans-serif;
-                text-decoration: none;
-            }
-            .more-info a:hover,
-            .more-info a:focus-visible {
-                background: #fffdf8;
-                outline: 2px solid #c4a66e;
-                outline-offset: 3px;
-            }
-            @media (max-width: 430px) {
-                body {
-                    padding: 0;
-                    background: #f7f0e5;
-                }
-                .invite {
-                    width: 100%;
-                    border-radius: 0;
-                    min-height: 0;
-                    box-shadow: none;
-                }
-                .content {
-                    inset: 14.5% 8% 18.5%;
-                }
-                .dress p {
-                    margin-bottom: 6px;
-                }
+                height: auto;
             }
         </style>
     </head>
     <body>
-        <main class="invite" aria-label="Convite digital de chá revelação">
-            <section class="content">
-                <p class="opening"><span>Assim como o oceano guarda seus tesouros,</span><span>nossos corações guardam uma doce surpresa.</span><span>Venha descobrir conosco!</span></p>
-                <h1>Chá Revelação</h1>
-                <div class="ornament" aria-hidden="true"><span>♡</span></div>
-                <p class="teaser">Uma pequena pérola está a caminho...<br>Será que ela vem nas cores do menino e da menina?</p>
-                <div class="date-label">DOMINGO</div>
-                <div class="date">17 DE JANEIRO DE 2027</div>
-                <div class="time">Às 15h30</div>
-
-                <section class="dress">
-                    <h2>DRESS CODE</h2>
-                    <p>Escolha um dos tons abaixo para celebrar conosco!</p>
-                    <div class="swatches" aria-label="Paleta de cores sugerida">
-                        <div class="swatch"><span class="dot" style="background:#fff"></span>Branco</div>
-                        <div class="swatch"><span class="dot" style="background:#f4eee2"></span>Off-white</div>
-                        <div class="swatch"><span class="dot" style="background:#ddc6a8"></span>Bege</div>
-                        <div class="swatch"><span class="dot" style="background:#d8b6a8"></span>Nude</div>
-                        <div class="swatch"><span class="dot" style="background:#a99b86"></span>Fendi</div>
-                        <div class="swatch"><span class="dot" style="background:#98765e"></span>Marrom</div>
-                    </div>
-                    <div class="footer">Sua presença fará parte dessa doce lembrança ♡</div>
-                </section>
-            </section>
+        <main>
+            <img src="assets/convite-cha-revelacao.png" alt="Convite ilustrado para o chá revelação, domingo 17 de janeiro de 2027, às 15h30">
         </main>
-        <p class="more-info"><a href="informacoes.html">Acessar confirmação, presentes e localização</a></p>
     </body>
 </html>
