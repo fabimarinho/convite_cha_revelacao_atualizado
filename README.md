@@ -17,7 +17,7 @@ convite-cha-revelacao/
 
 ## Arquivo principal
 
-O `index.html` mostra somente a imagem do convite. A página separada `informacoes.html` não contém a imagem e reúne ícones clicáveis para confirmação de presença, sugestões de presentes e localização.
+O `index.html` mostra somente a imagem do convite. A página separada `informacoes.html` não contém a imagem e reúne ícones clicáveis para confirmação de presença, opções de presente e localização.
 
 ## Como visualizar
 
@@ -38,8 +38,8 @@ Não é necessário instalar dependências ou executar um servidor para visualiz
 ## Recursos
 
 - Convite em imagem PNG, sem QR codes ou ícones clicáveis.
-- Página separada com ícones clicáveis para confirmação, sugestões de presentes e localização.
-- Confirmação e contato sobre presentes pelo WhatsApp.
+- Página separada com ícones clicáveis para confirmação, opções de presente e localização.
+- Confirmação de presença pelo WhatsApp e opções de presente na própria página.
 - Link para o endereço no Google Maps.
 
 ## Publicação

@@ -67,6 +67,25 @@
                 outline: 2px solid #c4a66e;
                 outline-offset: 2px;
             }
+            .gift-card {
+                display: block;
+            }
+            .gift-card-summary {
+                display: flex;
+                min-height: 42px;
+                align-items: center;
+                gap: 16px;
+                cursor: pointer;
+                list-style: none;
+            }
+            .gift-card-summary::-webkit-details-marker {
+                display: none;
+            }
+            .gift-card-summary:focus-visible {
+                border-radius: 4px;
+                outline: 2px solid #c4a66e;
+                outline-offset: 4px;
+            }
             .link-card svg {
                 width: 30px;
                 height: 30px;
@@ -79,6 +98,16 @@
             }
             .link-label {
                 font-size: 16px;
+            }
+            .gift-options {
+                margin: 12px 0 0 46px;
+                padding: 8px 10px;
+                border-left: 2px solid #d6c3a3;
+                border-radius: 0 10px 10px 0;
+                background: #fffaf1;
+                color: #765a35;
+                font-size: 14px;
+                line-height: 1.45;
             }
             @media (prefers-reduced-motion: reduce) {
                 .link-card {
@@ -94,17 +123,55 @@
             <nav class="links" aria-label="Links do evento">
                 <a class="link-card" href="https://wa.me/5521976700839?text=Ol%C3%A1%21%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20no%20Ch%C3%A1%20Revela%C3%A7%C3%A3o." target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z"/><path d="M8.5 8.1c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.1 1-.6 1.4-.5.5-1.2.7-2 .5-1-.2-2.3-.8-3.5-1.9-1.1-1-1.8-2.3-2-3.2-.2-.8.1-1.5.7-2Z"/></svg>
-                    <span class="link-label">Confirmar presença pelo WhatsApp</span>
+                    <span class="link-label">Confirmar presença</span>
                 </a>
-                <a class="link-card" href="https://wa.me/5521976700839?text=Ol%C3%A1%21%20Gostaria%20de%20ver%20as%20sugest%C3%B5es%20de%20presentes%20do%20Ch%C3%A1%20Revela%C3%A7%C3%A3o." target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15"/><path d="M12 6H8.5a2.5 2.5 0 1 1 2.5-2.5V6Zm0 0h3.5A2.5 2.5 0 1 0 13 3.5V6Z"/></svg>
-                    <span class="link-label">Sugestões de presentes</span>
-                </a>
+                <details class="link-card gift-card">
+                    <summary class="gift-card-summary">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15"/><path d="M12 6H8.5a2.5 2.5 0 1 1 2.5-2.5V6Zm0 0h3.5A2.5 2.5 0 1 0 13 3.5V6Z"/></svg>
+                        <span class="link-label">Opções de presente</span>
+                    </summary>
+                    <p class="gift-options">Fralda: M ou G + Mimo ou Lenço</p>
+                </details>
                 <a class="link-card" href="https://www.google.com/maps/place/R.+Daniel+Batista+dos+Santos+-+Caramujos,+Japeri+-+RJ/@-22.6904361,-43.6101574,17z/data=!3m1!4b1!4m6!3m5!1s0x995ae5eaf5469f:0x82cb3b9f36858c71!8m2!3d-22.6904411!4d-43.6075825!16s%2Fg%2F1q2wkpwc0?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    <span class="link-label">Abrir localização no Google Maps</span>
+                    <span class="link-label">Localização</span>
                 </a>
             </nav>
         </main>
+        <script>
+            const giftCard = document.querySelector(".gift-card");
+            const giftSummary = giftCard.querySelector(".gift-card-summary");
+
+            giftCard.addEventListener("pointerenter", (event) => {
+                if (event.pointerType === "mouse") {
+                    giftCard.open = true;
+                }
+            });
+
+            giftCard.addEventListener("pointerleave", (event) => {
+                if (event.pointerType === "mouse") {
+                    giftCard.open = false;
+                }
+            });
+
+            giftCard.addEventListener("focusout", (event) => {
+                if (!giftCard.contains(event.relatedTarget)) {
+                    giftCard.open = false;
+                }
+            });
+
+            giftSummary.addEventListener("click", (event) => {
+                if (event.detail > 0 && window.matchMedia("(hover: hover)").matches) {
+                    event.preventDefault();
+                    giftCard.open = true;
+                }
+            });
+
+            document.addEventListener("pointerdown", (event) => {
+                if (!giftCard.contains(event.target)) {
+                    giftCard.open = false;
+                }
+            });
+        </script>
     </body>
 </html>
