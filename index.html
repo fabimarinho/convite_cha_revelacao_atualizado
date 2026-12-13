@@ -136,60 +136,6 @@
                 margin-top: 4px;
                 color: #88735b;
             }
-            .actions {
-                display: flex;
-                justify-content: center;
-                gap: clamp(20px, 5vw, 36px);
-                width: 100%;
-                margin: 15px 0 12px;
-            }
-            .action-item {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 6px;
-            }
-            .action {
-                border: 1px solid #c8a66d66;
-                background: #fffaf0aa;
-                border-radius: 50%;
-                width: 44px;
-                height: 44px;
-                padding: 0;
-                color: #765d3e;
-                text-decoration: none;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font: inherit;
-                cursor: pointer;
-                box-shadow: 0 2px 8px #80633a0d;
-                transition:
-                    transform 0.18s ease,
-                    background 0.18s ease,
-                    box-shadow 0.18s ease;
-            }
-            .action:hover,
-            .action:focus-visible {
-                transform: translateY(-2px);
-                background: #fffdf8;
-                box-shadow: 0 5px 12px #80633a1a;
-                outline: 2px solid #c4a66e;
-                outline-offset: 2px;
-            }
-            .action svg {
-                width: 20px;
-                height: 20px;
-                stroke: #b39765;
-                stroke-width: 1.55;
-                fill: none;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-            }
-            .action-label {
-                font-size: clamp(10px, 2vw, 13px);
-                color: #806e58;
-            }
             .dress {
                 width: 100%;
                 margin-top: 2px;
@@ -239,56 +185,26 @@
                 color: #9b815e;
                 margin-top: 7px;
             }
-            dialog {
-                border: 1px solid #c9a76e;
-                border-radius: 18px;
-                padding: 24px 22px;
-                width: min(88%, 390px);
-                color: #66533d;
-                background: linear-gradient(145deg, #fffdf8, #f7eddd);
-                box-shadow: 0 20px 60px #3f30264d;
+            .more-info {
+                width: min(100%, 640px);
+                margin: 16px auto 0;
                 text-align: center;
             }
-            dialog::backdrop {
-                background: #40362c77;
-                backdrop-filter: blur(3px);
-            }
-            dialog h3 {
-                font-size: 23px;
-                font-weight: normal;
-                font-style: italic;
-                color: #a77a3b;
-                margin: 0 0 12px;
-            }
-            dialog p {
-                font:
-                    14px/1.55 Arial,
-                    sans-serif;
-                margin: 7px 0;
-            }
-            .modal-close,
-            .map-link {
+            .more-info a {
                 display: inline-block;
+                padding: 12px 22px;
                 border: 1px solid #bd985e;
                 border-radius: 30px;
-                padding: 9px 16px;
-                margin-top: 13px;
                 background: #fffaf1;
                 color: #765a35;
+                font: 15px Arial, sans-serif;
                 text-decoration: none;
-                font:
-                    13px Arial,
-                    sans-serif;
-                cursor: pointer;
             }
-            .gift-list {
-                list-style: none;
-                padding: 0;
-                margin: 12px 0;
-            }
-            .gift-list li {
-                padding: 7px 0;
-                border-bottom: 1px solid #d8c4a2;
+            .more-info a:hover,
+            .more-info a:focus-visible {
+                background: #fffdf8;
+                outline: 2px solid #c4a66e;
+                outline-offset: 3px;
             }
             @media (max-width: 430px) {
                 body {
@@ -304,25 +220,8 @@
                 .content {
                     inset: 14.5% 8% 18.5%;
                 }
-                .actions {
-                    margin: 12px 0 9px;
-                    gap: clamp(14px, 5vw, 24px);
-                }
-                .action {
-                    width: 40px;
-                    height: 40px;
-                }
-                .action svg {
-                    width: 18px;
-                    height: 18px;
-                }
                 .dress p {
                     margin-bottom: 6px;
-                }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                .action {
-                    transition: none;
                 }
             }
         </style>
@@ -337,27 +236,6 @@
                 <div class="date-label">DOMINGO</div>
                 <div class="date">17 DE JANEIRO DE 2027</div>
                 <div class="time">Às 15h30</div>
-
-                <nav class="actions" aria-label="Informações do evento">
-                    <div class="action-item">
-                        <a class="action" aria-label="Confirmar presença" href="https://wa.me/5521976700839?text=Ol%C3%A1%21%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20no%20Ch%C3%A1%20Revela%C3%A7%C3%A3o." target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.4Z"/><path d="M8.5 8.1c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .3-.1 1-.6 1.4-.5.5-1.2.7-2 .5-1-.2-2.3-.8-3.5-1.9-1.1-1-1.8-2.3-2-3.2-.2-.8.1-1.5.7-2Z"/></svg>
-                        </a>
-                        <span class="action-label">Confirmar presença</span>
-                    </div>
-                    <div class="action-item">
-                        <button class="action" type="button" aria-label="Sugestão de presentes" onclick="document.getElementById('gift').showModal()">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 6h20v4H2zM12 6v15"/><path d="M12 6H8.5a2.5 2.5 0 1 1 2.5-2.5V6Zm0 0h3.5A2.5 2.5 0 1 0 13 3.5V6Z"/></svg>
-                        </button>
-                        <span class="action-label">Sugestão de presentes</span>
-                    </div>
-                    <div class="action-item">
-                        <button class="action" type="button" aria-label="Localização" onclick="document.getElementById('location').showModal()">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                        </button>
-                        <span class="action-label">Localização</span>
-                    </div>
-                </nav>
 
                 <section class="dress">
                     <h2>DRESS CODE</h2>
@@ -374,31 +252,6 @@
                 </section>
             </section>
         </main>
-
-        <dialog id="gift">
-            <h3>Uma pequena sugestão ♡</h3>
-            <p>Sua presença é o nosso maior presente! Se desejar nos presentear, ficaremos felizes com:</p>
-            <ul class="gift-list">
-                <li>Fralda tamanho M ou G</li>
-                <li>Lenço umedecido</li>
-                <li>Ou um mimo especial</li>
-            </ul>
-            <button class="modal-close" type="button" onclick="document.getElementById('gift').close()">Fechar</button>
-        </dialog>
-
-        <dialog id="location">
-            <h3>Onde vamos nos encontrar?</h3>
-            <p><strong>Salão do TH Festas</strong></p>
-            <p>Rua Daniel Batista, nº 02<br>Bairro Barcelona</p>
-            <a class="map-link" href="https://www.google.com/maps/place/R.+Daniel+Batista+dos+Santos+-+Caramujos,+Japeri+-+RJ/@-22.6904361,-43.6101574,17z/data=!3m1!4b1!4m6!3m5!1s0x995ae5eaf5469f:0x82cb3b9f36858c71!8m2!3d-22.6904411!4d-43.6075825!16s%2Fg%2F1q2wkpwc0?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a><br>
-            <button class="modal-close" type="button" onclick="document.getElementById('location').close()">Fechar</button>
-        </dialog>
-        <script>
-            document.querySelectorAll("dialog").forEach((dialog) => {
-                dialog.addEventListener("click", (event) => {
-                    if (event.target === dialog) dialog.close();
-                });
-            });
-        </script>
+        <p class="more-info"><a href="informacoes.html">Acessar confirmação, presentes e localização</a></p>
     </body>
 </html>
